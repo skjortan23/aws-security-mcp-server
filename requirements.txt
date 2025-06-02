@@ -1,0 +1,7 @@
+boto3>=1.28.0
+agno>=0.1.0
+fastmcp>=0.1.0
+rich>=13.0.0
+click>=8.0.0
+smolagents>=0.1.0
+ollama>=0.1.0
