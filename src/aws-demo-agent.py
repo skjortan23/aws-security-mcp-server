@@ -32,7 +32,6 @@ class TaskStatus(Enum):
     FAILED = "failed"
     CANCELLED = "cancelled"
 
-
 @dataclass
 class AgentTask:
     """Represents a task being executed by the agent."""
@@ -385,17 +384,17 @@ class AwsAuditAgent:
                 host=self.ollama_host,
                 options={
                     "num_ctx": 32768,
-                    'temperature': 0.2
+                    'temperature': 0.3
                 })
 
             # Create a simple agent without tools initially
             self.agent = Agent(
                 name="Red Team Agent",
                 model=model,
-                # tools=[
-                #     ReasoningTools(add_instructions=True),
-                #     self.mcp_tools,
-                # ],
+                tools=[
+                    ReasoningTools(add_instructions=True),
+                    self.mcp_tools,
+                ],
                 instructions=dedent("""\
                     /no_think
                     You are a expert AWS professional with access to auditing tools foe examining the aws environment.
@@ -430,7 +429,6 @@ class AwsAuditAgent:
     async def run_interactive(self):
         """Run the interactive agent session with parallel task support."""
         self.display_banner()
-
         if not await self.initialize():
             return False
 
@@ -492,11 +490,10 @@ class AwsAuditAgent:
     def show_help(self):
         """Show help information."""
         help_text = f"""
-🛡️  Red Team Agent Help (Non-Blocking Chat)
+🛡️  AWS Agent Help (Non-Blocking Chat)
 
-This is an AI agent powered by local Ollama ({self.ollama_model}) that can perform
-red team operations using natural language. The agent has access to network scanning
-tools through MCP (Model Context Protocol).
+This is an AI agent powered by local Ollama ({self.ollama_model}) that can perform 
+auditing of the aws environment.
 
 🚀 Default Behavior:
 • ALL queries run in the background automatically
@@ -513,18 +510,6 @@ tools through MCP (Model Context Protocol).
 • exit/quit/bye     - Exit the agent (cancels running tasks)
 
 💡 Usage Examples:
-• scan 192.168.1.0/24                            # Runs in background
-• enumerate_vulnerabilities 192.168.1.100 22     # Runs in background
-• hack_machine 192.168.1.100                     # Systematic penetration test
-• validate_masscan                                # Runs in background
-• tasks                                           # Check what's running
-• sync help me understand port scanning           # Wait for response
-
-🔄 How it works:
-1. Type any query → it starts running in background immediately
-2. Keep typing more queries while the first is still processing
-3. Tool calls and responses stream in real-time with [task-name] prefixes
-4. Use 'tasks' to see what's running and 'task <name>' to see results
 
 The agent uses reasoning to understand your requests and will automatically
 choose the appropriate tools to accomplish your red team objectives.

@@ -323,7 +323,7 @@ def list_capabilities() -> Dict:
 
 if __name__ == "__main__":
 
-    parser = argparse.ArgumentParser(description="Red Team MCP Server (TCP mode)")
+    parser = argparse.ArgumentParser(description="AWS Security MCP Server (TCP mode)")
     parser.add_argument(
         "--host", "-H",
         default="127.0.0.1",

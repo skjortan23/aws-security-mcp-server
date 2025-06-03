@@ -1,0 +1,578 @@
+/* @theme hacker */
+@import 'default';
+/* Hacker Theme - 90s Retro Style */
+:root {
+  --background-color: #000000;
+  --text-color: #33ff00;
+  --heading-color: #ff00ff;
+  --accent-color: #00ffff;
+  --code-background: #1a1a1a;
+  --link-color: #ff9900;
+  --border-color: #33ff00;
+  --terminal-font: 'Courier New', monospace;
+}
+
+section {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--terminal-font);
+  background-image: radial-gradient(rgba(0, 255, 0, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  text-shadow: 0 0 5px rgba(51, 255, 0, 0.5);
+  position: relative;
+  padding: 30px;
+  margin: 20px;
+}
+
+/* CRT text effect for green text */
+section p, section li, section td {
+  position: relative;
+  color: transparent;
+  background: linear-gradient(
+    to bottom,
+    rgba(51, 255, 0, 1) 50%, 
+    rgba(51, 255, 0, 0.8) 50%
+  );
+  background-size: 100% 3px;
+  background-clip: text;
+  -webkit-background-clip: text;
+  filter: drop-shadow(0 0 1px rgba(51, 255, 0, 0.8))
+         drop-shadow(0 0 2px rgba(51, 255, 0, 0.3));
+  letter-spacing: 0.5px;
+  animation: crt-flicker 5s infinite, rgb-shift 2s infinite;
+  position: relative;
+  z-index: 1;
+  font-weight: 500;
+}
+
+/* Add noise effect to text using CSS */
+section p::after, section li::after, section td::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    repeating-conic-gradient(rgba(51, 255, 0, 0.07) 0%, transparent 0.00001%, transparent 0.0001%, rgba(51, 255, 0, 0.05) 0.0002%),
+    repeating-conic-gradient(transparent 0%, rgba(51, 255, 0, 0.05) 0.00001%, rgba(51, 255, 0, 0.05) 0.0001%, transparent 0.0002%);
+  background-size: 100px 100px, 50px 50px;
+  opacity: 0.1;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* CRT flicker animation */
+@keyframes crt-flicker {
+  0% { opacity: 1.0; }
+  97% { opacity: 1.0; }
+  98% { opacity: 0.8; }
+  99% { opacity: 1.0; }
+  100% { opacity: 0.9; }
+}
+
+/* RGB shift animation for chromatic aberration */
+@keyframes rgb-shift {
+  0%, 100% { text-shadow: -0.5px 0 0 rgba(0, 255, 0, 0.15), 0.5px 0 0 rgba(0, 0, 255, 0.05); }
+  50% { text-shadow: 0.5px 0 0 rgba(255, 0, 0, 0.05), -0.5px 0 0 rgba(0, 255, 0, 0.15); }
+}
+
+/* Add horizontal distortion lines that occasionally appear */
+section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    transparent 50%, 
+    rgba(51, 255, 0, 0.025) 50%, 
+    rgba(51, 255, 0, 0.025) 52%, 
+    transparent 52%
+  );
+  background-size: 100% 100vh;
+  animation: crt-distortion 10s infinite;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.5;
+}
+
+@keyframes crt-distortion {
+  0%, 100% { transform: translateY(-100vh); }
+  10%, 90% { transform: translateY(100vh); }
+  11%, 89% { transform: translateY(-100vh); }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--heading-color);
+  text-shadow: 0 0 10px rgba(255, 0, 255, 0.7);
+  font-family: var(--terminal-font);
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 2.2em;
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 0.1em;
+  margin-top: 0.3em;
+  margin-bottom: 0.3em;
+}
+
+h2 {
+  color: var(--accent-color);
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+  text-shadow: 0 0 5px rgba(255, 153, 0, 0.5);
+}
+
+a:hover {
+  text-decoration: underline;
+  text-shadow: 0 0 10px rgba(255, 153, 0, 0.8);
+}
+
+code {
+  background-color: var(--code-background);
+  color: #f0f0f0; /* Changed to off-white for better readability */
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  padding: 0.2em 0.4em;
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.3);
+  font-size: 0.9em;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+
+pre {
+  background-color: var(--code-background);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 0 10px rgba(51, 255, 0, 0.3);
+  max-width: 100%;
+  overflow-x: auto;
+  position: relative; /* Ensure proper positioning context */
+  padding-top: 5px; /* Add a little space at the top */
+  margin-top: 20px; /* Add margin to make room for the terminal tag */
+}
+
+strong {
+  color: #ccffff;
+  text-shadow:
+    0 0 5px rgba(51, 255, 0, 0.3),
+    /*0 0 10px rgba(51, 255, 0, 0.7),*/
+    0 0 15px rgba(51, 255, 0, 0.1);
+    /*0 0 20px rgba(51, 255, 0, 0.3);*/
+}
+
+ul li {
+  list-style-type: none;
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 0.5em;
+}
+
+ul li::before {
+  content: "> ";
+  color: var(--accent-color);
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+/* Blinking cursor effect for headings */
+h1::after, h2::after {
+  content: "_";
+  animation: blink 1s step-end infinite;
+  opacity: 0;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th {
+  background-color: var(--code-background);
+  color: var(--heading-color);
+  border: 1px solid var(--border-color);
+  text-shadow: 0 0 2px rgba(255, 0, 255, 0.5);
+}
+
+td {
+  border: 1px solid var(--border-color);
+}
+
+img {
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+/* CRT effect */
+section::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+}
+
+/* Title slide special styling */
+section:first-of-type {
+  background-color: black;
+  background-image: 
+    radial-gradient(rgba(0, 255, 0, 0.3) 1px, transparent 1px),
+    linear-gradient(rgba(0, 255, 0, 0.1), rgba(0, 0, 0, 0.9));
+  background-size: 30px 30px, 100% 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Matrix-like effect for title slide */
+section:first-of-type::after {
+  content: "01010111 01000101 01001100 01000011 01001111 01001101 01000101 00100000 01010100 01001111 00100000 01010100 01001000 01000101 00100000 01001101 01000001 01010100 01010010 01001001 01011000";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--terminal-font);
+  font-size: 14px;
+  line-height: 1.2;
+  color: rgba(51, 255, 0, 0.15);
+  z-index: -1;
+  white-space: break-spaces;
+  word-break: break-all;
+  opacity: 0.7;
+  animation: matrix-rain 30s linear infinite;
+  text-shadow: 0 0 5px rgba(51, 255, 0, 0.5);
+}
+
+@keyframes matrix-rain {
+  0% { transform: translateY(-50%); }
+  100% { transform: translateY(50%); }
+}
+
+section:first-of-type h1 {
+  font-size: 2.7em;
+  color: #ff00ff;
+  text-shadow: 
+    0 0 10px rgba(255, 0, 255, 0.9),
+    0 0 20px rgba(255, 0, 255, 0.5),
+    0 0 30px rgba(255, 0, 255, 0.3);
+  margin-top: 0.2em;
+  margin-bottom: 0.1em;
+  border-bottom: none;
+}
+
+section:first-of-type h2 {
+  font-size: 1.8em;
+  color: #00ffff;
+  text-shadow: 
+    0 0 10px rgba(0, 255, 255, 0.9),
+    0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+section:first-of-type::before {
+  content: "ACCESS GRANTED";
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  color: #33ff00;
+  font-family: var(--terminal-font);
+  font-size: 1em;
+  border: 1px solid #33ff00;
+  padding: 5px 10px;
+  text-shadow: 0 0 5px rgba(51, 255, 0, 0.7);
+  box-shadow: 0 0 10px rgba(51, 255, 0, 0.5);
+}
+
+/* Code blocks styling */
+pre code {
+  border: 1px solid var(--border-color);
+  box-shadow: 0 0 15px rgba(51, 255, 0, 0.3);
+  display: block;
+  padding: 10px;
+  margin: 30px 0 10px 0; /* Increased top margin to make room for the terminal tag */
+  border-radius: 5px;
+  position: relative;
+  overflow: auto;
+  color: #f0f0f0; /* Changed to off-white for better readability */
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.3);
+  font-size: 0.85em;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Syntax highlighting overrides */
+.hljs-comment, .hljs-quote {
+  color: #a0a0a0; /* Lighter grey for comments */
+  font-style: italic;
+  text-shadow: 0 0 1px rgba(160, 160, 160, 0.5);
+}
+
+.hljs-keyword, .hljs-selector-tag, .hljs-addition {
+  color: #f0f0f0; /* Off-white for keywords */
+}
+
+.hljs-number, .hljs-string, .hljs-meta .hljs-meta-string, .hljs-literal, .hljs-doctag, .hljs-regexp {
+  color: #f0f0f0; /* Off-white for strings and numbers */
+}
+
+.hljs-title, .hljs-section, .hljs-name, .hljs-selector-id, .hljs-selector-class {
+  color: #f0f0f0; /* Off-white for function names and classes */
+}
+
+.hljs-attribute, .hljs-attr, .hljs-variable, .hljs-template-variable, .hljs-class .hljs-title, .hljs-type {
+  color: #f0f0f0; /* Off-white for variables and attributes */
+}
+
+/* Terminal tag for code blocks */
+section pre code::before {
+  content: "$ terminal";
+  position: absolute;
+  top: -25px;
+  left: 0;
+  background-color: var(--code-background);
+  color: #f0f0f0; /* Changed to off-white to match code text */
+  padding: 2px 10px;
+  border: 1px solid var(--border-color);
+  border-bottom: none;
+  border-radius: 5px 5px 0 0;
+  font-size: 0.8em;
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.3);
+  z-index: 10; /* Ensure it's above other elements */
+  display: block !important; /* Make sure it's displayed */
+}
+
+/* Mermaid diagram styling - Force dark theme */
+.mermaid {
+  background-color: var(--background-color) !important;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  box-shadow: 0 0 15px rgba(51, 255, 0, 0.3);
+  padding: 20px;
+  margin: 20px 0;
+  filter: hue-rotate(0deg) !important; /* Prevent any color shifts */
+}
+
+/* Override any theme variables that might be coming from Mermaid itself */
+:root {
+  --mermaid-font-family: var(--terminal-font) !important;
+  --mermaid-sequence-numbers: off;
+
+  /* Force dark theme colors */
+  --mermaid-bg-color: var(--background-color) !important;
+  --mermaid-main-bg-color: var(--background-color) !important;
+  --mermaid-alt-bg-color: var(--code-background) !important;
+
+  /* Text colors */
+  --mermaid-text-color: var(--text-color) !important;
+  --mermaid-node-text-color: var(--text-color) !important;
+  --mermaid-edge-text-color: var(--text-color) !important;
+
+  /* Border colors */
+  --mermaid-node-border-color: var(--border-color) !important;
+  --mermaid-edge-color: var(--border-color) !important;
+
+  /* Specific diagram colors */
+  --mermaid-sequence-actor-bg: var(--code-background) !important;
+  --mermaid-sequence-actor-border: var(--border-color) !important;
+  --mermaid-sequence-note-bg: var(--code-background) !important;
+  --mermaid-sequence-note-border: var(--heading-color) !important;
+  --mermaid-flowchart-bg: var(--background-color) !important;
+}
+
+/* Force dark background on all Mermaid elements */
+.mermaid,
+.mermaid svg,
+.mermaid > svg,
+.mermaid svg > rect,
+.mermaid foreignObject,
+.mermaid g.root,
+.mermaid .nodes,
+.mermaid .clusters,
+.mermaid .edges,
+.mermaid .flowchart-link,
+.mermaid rect.background,
+.mermaid .labelBackground,
+.mermaid .section,
+.mermaid .divider,
+.mermaid .grid,
+.mermaid .tick,
+.mermaid .cluster rect,
+.mermaid .cluster polygon {
+  background-color: var(--background-color) !important;
+  color: var(--text-color) !important;
+  fill: var(--background-color) !important;
+}
+
+/* Direct style for SVG background - this is the main culprit for baby blue */
+svg[id^="mermaid-"] {
+  background-color: var(--background-color) !important;
+  background: var(--background-color) !important;
+}
+
+/* Target the root g element which often has the background */
+svg[id^="mermaid-"] > g {
+  background-color: var(--background-color) !important;
+  fill: var(--background-color) !important;
+}
+
+/* Target any rect that might be used as background */
+svg[id^="mermaid-"] rect:first-child {
+  fill: var(--background-color) !important;
+  stroke: none !important;
+}
+
+/* Override any inline styles that might be applied */
+svg[id^="mermaid-"][style*="background"],
+.mermaid[style*="background"] {
+  background: var(--background-color) !important;
+  background-color: var(--background-color) !important;
+}
+
+/* Target the specific background rect that Mermaid uses */
+svg[id^="mermaid-"] > rect[class="background"] {
+  fill: var(--background-color) !important;
+}
+
+/* Target any element with a fill attribute */
+.mermaid [fill="#f4f4f4"],
+.mermaid [fill="#f9f9f9"],
+.mermaid [fill="#ffffff"],
+.mermaid [fill="#eee"],
+.mermaid [fill="#ececff"],
+.mermaid [fill="#e8e8e8"],
+.mermaid [fill="#fbfbfb"] {
+  fill: var(--background-color) !important;
+}
+
+/* Add glow effect to Mermaid diagram elements */
+.mermaid .node rect,
+.mermaid .node circle,
+.mermaid .node ellipse,
+.mermaid .node polygon,
+.mermaid .node path,
+.mermaid .cluster rect,
+.mermaid .cluster polygon,
+.mermaid .cluster circle,
+.mermaid .cluster ellipse,
+.mermaid .cluster path {
+  filter: drop-shadow(0 0 8px rgba(51, 255, 0, 0.9)) !important;
+  stroke: var(--border-color) !important;
+  stroke-width: 2px !important;
+}
+
+/* Add glow effect to Mermaid diagram lines */
+.mermaid .edgePath .path,
+.mermaid line,
+.mermaid path,
+.mermaid .messageLine0,
+.mermaid .messageLine1,
+.mermaid .actor-line,
+.mermaid .loopLine {
+  filter: drop-shadow(0 0 8px rgba(51, 255, 0, 0.9)) !important;
+  stroke: var(--border-color) !important;
+  stroke-width: 2px !important;
+}
+
+/* Ensure Mermaid text is readable */
+.mermaid text,
+.mermaid .messageText,
+.mermaid .loopText,
+.mermaid .labelText,
+.mermaid .titleText,
+.mermaid .actor text,
+.mermaid .nodeLabel,
+.mermaid .edgeLabel text,
+.mermaid .label text,
+.mermaid .cluster text,
+.mermaid .flowchart-label text {
+  fill: var(--text-color) !important;
+  color: var(--text-color) !important;
+  font-family: var(--terminal-font) !important;
+  text-shadow: 0 0 8px rgba(51, 255, 0, 0.9) !important;
+  font-weight: bold !important;
+  font-size: 14px !important;
+}
+
+/* Style Mermaid diagram labels */
+.mermaid .edgeLabel,
+.mermaid .edgeLabel rect,
+.mermaid .label,
+.mermaid .nodeLabel,
+.mermaid foreignObject {
+  background-color: rgba(0, 0, 0, 0.95) !important;
+  color: var(--text-color) !important;
+  fill: var(--text-color) !important;
+  border-radius: 3px;
+  padding: 2px 4px;
+  font-family: var(--terminal-font) !important;
+  text-shadow: 0 0 8px rgba(51, 255, 0, 0.9) !important;
+  font-weight: bold !important;
+}
+
+/* Fix for sequence diagram */
+.mermaid .actor,
+.mermaid .actor-line,
+.mermaid .messageLine0,
+.mermaid .messageLine1 {
+  stroke: var(--border-color) !important;
+  filter: drop-shadow(0 0 5px rgba(51, 255, 0, 0.7)) !important;
+}
+
+.mermaid .actor {
+  fill: var(--code-background) !important;
+  stroke-width: 2px !important;
+}
+
+.mermaid .note {
+  fill: var(--code-background) !important;
+  stroke: var(--heading-color) !important;
+  filter: drop-shadow(0 0 5px rgba(255, 0, 255, 0.7)) !important;
+}
+
+.mermaid .sequenceNumber {
+  fill: var(--background-color) !important;
+}
+
+/* Fix for sequence diagram background */
+.mermaid .seq-diag,
+.mermaid .sequence-diagram,
+.mermaid .actor + .actor,
+.mermaid .actor + .actor + .actor,
+.mermaid .actor + .actor + .actor + .actor,
+.mermaid .activation0,
+.mermaid .activation1,
+.mermaid .activation2 {
+  fill: var(--background-color) !important;
+  stroke: var(--border-color) !important;
+}
+
+.mermaid rect.activation {
+  fill: var(--code-background) !important;
+  stroke: var(--border-color) !important;
+  filter: drop-shadow(0 0 5px rgba(51, 255, 0, 0.7)) !important;
+}
+
+/* Fix for flowchart */
+.mermaid .flowchart-link {
+  stroke: var(--border-color) !important;
+  filter: drop-shadow(0 0 5px rgba(51, 255, 0, 0.7)) !important;
+}
