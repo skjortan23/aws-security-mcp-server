@@ -180,6 +180,7 @@ The project includes two agent implementations:
    - Connects to the MCP server to access AWS tools
    - Note: This implementation is missing the import for MCPClientParameters and may need to be updated
 
-## License
+## License 
+Free for all!
 
 This project is licensed under the MIT License – see the [LICENSE](LICENSE) file for details.
