@@ -2,7 +2,7 @@
 
 This project integrates a set of AWS tools into an MCP (Model Context Protocol) server using [FastMCP](https://github.com/mcp-foundation/mcp) and the [Agno](https://github.com/agno-ai/agno) framework. The server exposes AWS functionalities such as listing security groups, listing S3 buckets, and analyzing VPC connections, enabling remote clients to interact with them via the standardized MCP.
 
-This was a demo for the aws meetup. Mostly a demo of what you can do with mcp and local agents.
+This was a demo for the aws meetup. Mostly a demo of what you can do with mcp and local agents. This package is not updated and supportend
 
 ## Features
 
