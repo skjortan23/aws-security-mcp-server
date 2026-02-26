@@ -58,24 +58,22 @@ async def list_security_groups(region: str, filters: Optional[Dict] = None, prof
                 for rule in sg.get('IpPermissionsEgress', [])
             ]
         })
-    logging.info(f"security groups: {security_groups}")
     return security_groups
 
 @mcp.tool()
-async def audit_aws_environment(profile_name: Optional[str] = None) -> Dict:
+async def audit_aws_environment(region: str = "us-east-1", profile_name: Optional[str] = None) -> Dict:
     """
     Audits the entire AWS environment for security groups, S3 buckets, VPC connections, and more.
     """
-    if profile_name:
-        session = boto3.Session(profile_name=profile_name)
-        ec2 = session.client('ec2')
-        s3 = session.client('s3')
-    else:
-        ec2 = boto3.client('ec2')
-        s3 = boto3.client('s3')
+    security_groups = await list_security_groups(region=region, profile_name=profile_name)
+    buckets = await list_s3_buckets(include_policies=True, profile_name=profile_name)
+    vpc_info = analyze_vpc_connections(region=region, profile_name=profile_name)
 
-    buckets = await s3.list_buckets()
-    security_groups = await list_security_groups(profile_name=profile_name)
+    return {
+        "security_groups": security_groups,
+        "s3_buckets": buckets,
+        "vpc_connections": vpc_info,
+    }
 
 
 
@@ -100,8 +98,8 @@ async def list_s3_buckets(include_policies: bool = False, profile_name: Optional
         try:
             location = s3.get_bucket_location(Bucket=bucket['Name'])
             bucket_info['region'] = location['LocationConstraint'] or 'us-east-1'
-        except Exception as e:
-            bucket_info['region'] = f"Error getting location: {str(e)}"
+        except Exception:
+            bucket_info['region'] = "Error getting location"
 
         if include_policies:
             try:
@@ -111,7 +109,7 @@ async def list_s3_buckets(include_policies: bool = False, profile_name: Optional
                 if 'NoSuchBucketPolicy' in str(e):
                     bucket_info['policy'] = None
                 else:
-                    bucket_info['policy'] = f"Error getting policy: {str(e)}"
+                    bucket_info['policy'] = "Error getting policy"
         buckets.append(bucket_info)
     return buckets
 
@@ -208,7 +206,7 @@ def analyze_vpc_connections(region: str, include_route_tables: bool = True, incl
                 'tags': {tag['Key']: tag['Value'] for tag in tgw.get('Tags', []) if 'Key' in tag and 'Value' in tag}
             }
     except Exception as e:
-        transit_gateways = {"error": f"Failed to get transit gateway information: {str(e)}"}
+        transit_gateways = {"error": "Failed to get transit gateway information"}
 
     # Process Route Tables if requested
     route_tables = {}
@@ -250,7 +248,7 @@ def analyze_vpc_connections(region: str, include_route_tables: bool = True, incl
                     'tags': {tag['Key']: tag['Value'] for tag in rt.get('Tags', []) if 'Key' in tag and 'Value' in tag}
                 }
         except Exception as e:
-            route_tables = {"error": f"Failed to get route tables: {str(e)}"}
+            route_tables = {"error": "Failed to get route tables"}
 
     # Process Network ACLs if requested
     network_acls = {}
@@ -293,7 +291,7 @@ def analyze_vpc_connections(region: str, include_route_tables: bool = True, incl
                     'tags': {tag['Key']: tag['Value'] for tag in nacl.get('Tags', []) if 'Key' in tag and 'Value' in tag}
                 }
         except Exception as e:
-            network_acls = {"error": f"Failed to get network ACLs: {str(e)}"}
+            network_acls = {"error": "Failed to get network ACLs"}
 
     result = {
         "vpcs": vpcs,
@@ -310,7 +308,7 @@ def analyze_vpc_connections(region: str, include_route_tables: bool = True, incl
 
 @mcp.tool()
 def list_capabilities() -> Dict:
-    """List all available awd audit team capabilities."""
+    """List all available AWS audit team capabilities."""
     capabilities = {
         "list_security_groups": "Lists AWS security groups with their details including inbound and outbound rules.",
         "audit_aws_environment": "Audits the entire AWS environment for security groups, S3 buckets, VPC connections, and more.",
@@ -342,16 +340,11 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
 
-    # Create the FastMCP app just as before
-
-    # (Your @app.tool definitions go here… no changes needed.)
-
     if args.debug:
-        # Turn on more verbose logging if you like
-        import logging
-
         logging.basicConfig(level=logging.DEBUG)
 
-    print(f"[MCP Server] Listening on {args.host}:{args.port} (TCP transport)")
-    # This starts the server socket and blocks, printing logs to stdout/stderr.
-    mcp.run(transport="sse")
+    if args.host not in ("127.0.0.1", "localhost"):
+        logging.warning(f"WARNING: Binding to {args.host} exposes the server to the network. Use 127.0.0.1 for local-only access.")
+
+    print(f"[MCP Server] Listening on {args.host}:{args.port} (SSE transport)")
+    mcp.run(transport="sse", host=args.host, port=args.port)
